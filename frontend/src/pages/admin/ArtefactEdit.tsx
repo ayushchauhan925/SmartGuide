@@ -6,6 +6,8 @@ import { Input, Textarea, Select } from "@/components/ui/Input";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { useToast } from "@/components/ui/Toast";
 import { ChevronLeft } from "lucide-react";
+import { AudioGuideField } from "@/components/admin/AudioGuideField";
+import type { AudioRecord } from "@/lib/audio";
 
 const METADATA_FIELDS: { key: string; label: string }[] = [
   { key: "period",        label: "Period / Era" },
@@ -35,6 +37,7 @@ export default function EditArtefactPage() {
   const [extraMeta, setExtraMeta] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [audio, setAudio] = useState<AudioRecord | null>(null);
   const [form, setForm] = useState({
     title: "",
     description: "",
@@ -59,6 +62,7 @@ export default function EditArtefactPage() {
       setLocations(lData.locations ?? []);
       const a = aData.artefact;
       if (a) {
+        setAudio(a.audio ?? null);
         const meta = (a.metadata as Record<string, string>) ?? {};
         setForm({
           title: a.title,
@@ -214,6 +218,11 @@ export default function EditArtefactPage() {
               />
             ))}
           </div>
+        </FormSection>
+
+        {/* ── Voice guide ───────────────────────────────── */}
+        <FormSection title="Voice / audio guide" hint="Optional: a recorded narration visitors can play on the artefact page. Saved as soon as you upload.">
+          <AudioGuideField artefactId={id} audio={audio} onChange={setAudio} />
         </FormSection>
 
         {/* ── Rich media ────────────────────────────────── */}

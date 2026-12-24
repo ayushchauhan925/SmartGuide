@@ -9,6 +9,7 @@ const Favorites = lazy(() => import("@/pages/Favorites"));
 const Tours = lazy(() => import("@/pages/Tours"));
 const TourDetail = lazy(() => import("@/pages/TourDetail"));
 const Artefact = lazy(() => import("@/pages/Artefact"));
+const Scan = lazy(() => import("@/pages/Scan"));
 const Offline = lazy(() => import("@/pages/Offline"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
 
@@ -57,6 +58,7 @@ export default function App() {
           <Route path="/tours" element={<Tours />} />
           <Route path="/tours/:slug" element={<TourDetail />} />
           <Route path="/a/:uniquePublicId" element={<Artefact />} />
+          <Route path="/scan" element={<Scan />} />
           <Route path="/offline" element={<Offline />} />
 
           {/* Admin */}

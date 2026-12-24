@@ -5,7 +5,8 @@ import { Button } from "@/components/ui/Button";
 import { Input, Textarea, Select } from "@/components/ui/Input";
 import { FileUpload } from "@/components/ui/FileUpload";
 import { useToast } from "@/components/ui/Toast";
-import { ChevronLeft, X } from "lucide-react";
+import { ChevronLeft, Mic, X } from "lucide-react";
+import { AUDIO_ACCEPT, AUDIO_HINT, uploadArtefactAudio } from "@/lib/audio";
 
 const METADATA_FIELDS: { key: string; label: string; placeholder: string }[] = [
   { key: "period",       label: "Period / Era",   placeholder: "e.g. 5th century BC" },
@@ -32,6 +33,15 @@ export default function NewArtefactPage() {
   const [categories, setCategories] = useState<{ id: number; name: string }[]>([]);
   const [locations, setLocations] = useState<{ id: number; name: string }[]>([]);
   const [images, setImages] = useState<File[]>([]);
+  const [audioFile, setAudioFile] = useState<File | null>(null);
+  const [audioPreview, setAudioPreview] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!audioFile) { setAudioPreview(null); return; }
+    const url = URL.createObjectURL(audioFile);
+    setAudioPreview(url);
+    return () => URL.revokeObjectURL(url);
+  }, [audioFile]);
   const [saving, setSaving] = useState(false);
   const [form, setForm] = useState({
     title: "",
@@ -80,6 +90,11 @@ export default function NewArtefactPage() {
         const fd = new FormData();
         images.forEach((f) => fd.append("images", f));
         await fetch(`/api/v1/artefacts/${artefactId}/images`, { method: "POST", body: fd });
+      }
+      if (audioFile) {
+        const err = await uploadArtefactAudio(artefactId, audioFile);
+        // The artefact itself is saved; tell the admin the audio needs another try.
+        if (err) toast(`Artefact saved, but audio failed: ${err}`, "error");
       }
 
       toast(status === "active" ? "Artefact published" : "Draft saved");
@@ -202,6 +217,31 @@ export default function NewArtefactPage() {
                 </div>
               ))}
             </div>
+          )}
+        </FormSection>
+
+        {/* ── Voice guide ───────────────────────────────── */}
+        <FormSection title="Voice / audio guide" hint="Optional — a recorded narration visitors can play on the artefact page">
+          {audioFile && audioPreview ? (
+            <div className="rounded-lg border border-stone-200 bg-stone-50 p-3 space-y-2">
+              <div className="flex items-center justify-between gap-3">
+                <p className="flex min-w-0 items-center gap-2 text-sm font-medium text-stone-700">
+                  <Mic className="h-4 w-4 shrink-0 text-[#C0952C]" />
+                  <span className="truncate">{audioFile.name}</span>
+                </p>
+                <button type="button" onClick={() => setAudioFile(null)} className="text-xs font-medium text-red-600 hover:underline">
+                  Remove
+                </button>
+              </div>
+              <audio controls src={audioPreview} className="w-full" />
+            </div>
+          ) : (
+            <FileUpload
+              accept={AUDIO_ACCEPT}
+              onFiles={(files) => files[0] && setAudioFile(files[0])}
+              label="Upload voice guide"
+              hint={AUDIO_HINT}
+            />
           )}
         </FormSection>
 

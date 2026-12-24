@@ -6,7 +6,7 @@ import { apiError, getIp, intParam, query, requireAuth } from "../lib/http.js";
 import { logAuditEvent } from "../lib/audit.js";
 import { storage, validateAudioFile, validateImageFile } from "../lib/storage.js";
 import { optimizeImage } from "../lib/image.js";
-import { generateQRCode } from "../lib/qr.js";
+import { generateQRCode, publicUrlFor, qrDataUrlFor } from "../lib/qr.js";
 import { parseCsv, toCsv } from "../lib/csv.js";
 import { isLanguage, DEFAULT_LANGUAGE } from "../lib/languages.js";
 import { upload } from "../lib/upload.js";
@@ -60,6 +60,7 @@ artefactsRouter.get("/", requireAuth(), async (req, res) => {
         location: { select: { id: true, name: true } },
         images: { orderBy: { displayOrder: "asc" }, take: 1, select: { imageUrl: true, altText: true } },
         qrCode: { select: { isActive: true, publicUrl: true } },
+        audio: { select: { id: true } },
       },
     }),
     prisma.artefact.count({ where }),
@@ -390,7 +391,10 @@ artefactsRouter.post("/:id/audio", requireAuth(UserRole.editor), upload.single("
   }
 
   const { storagePath, url } = await storage.save(file.buffer, file.originalname, "audio");
-  const audio = await prisma.artefactAudio.create({ data: { artefactId: numId, storagePath, audioUrl: url, duration: null } });
+  // Duration is measured by the admin's browser; ignore anything that isn't a sane number of seconds.
+  const rawDuration = Math.round(Number(req.body?.duration));
+  const duration = Number.isFinite(rawDuration) && rawDuration > 0 && rawDuration < 86400 ? rawDuration : null;
+  const audio = await prisma.artefactAudio.create({ data: { artefactId: numId, storagePath, audioUrl: url, duration } });
 
   await logAuditEvent({ userId: req.user!.userId, action: "upload_audio", entityType: "artefact", entityId: numId, ipAddress: getIp(req) });
   res.status(201).json({ audio });
@@ -412,7 +416,10 @@ artefactsRouter.delete("/:id/audio", requireAuth(UserRole.editor), async (req, r
 artefactsRouter.get("/:id/qr", requireAuth(), async (req, res) => {
   const artefact = await prisma.artefact.findUnique({ where: { id: intParam(req) }, include: { qrCode: true } });
   if (!artefact) return apiError(res, "Artefact not found", "NOT_FOUND", 404);
-  res.json({ qrCode: artefact.qrCode, uniquePublicId: artefact.uniquePublicId });
+  // Always render from the stored URL so the image shows even when no PNG file was saved.
+  const dataUrl = artefact.qrCode ? await qrDataUrlFor(artefact.qrCode.publicUrl) : null;
+  const outdated = !!artefact.qrCode && artefact.qrCode.publicUrl !== publicUrlFor(artefact.uniquePublicId);
+  res.json({ qrCode: artefact.qrCode, uniquePublicId: artefact.uniquePublicId, dataUrl, outdated });
 });
 
 artefactsRouter.post("/:id/qr", requireAuth(UserRole.editor), async (req, res) => {

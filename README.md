@@ -40,6 +40,16 @@ cd frontend && npm run dev   # App on http://localhost:5173 (proxies /api to :40
 
 Open http://localhost:5173 for the visitor site and http://localhost:5173/admin for the admin.
 
+### Phone demo (QR scanning)
+
+Phones only allow the in-app live QR scanner on HTTPS pages, so for a phone demo run the frontend with a self-signed certificate:
+
+```bash
+cd frontend && npm run dev:https   # https://<laptop-ip>:5173
+```
+
+Set `APP_URL="https://<laptop-ip>:5173"` in `backend/.env`, restart the backend, and regenerate the QR codes. On the phone, open the site once and accept the certificate warning ("Advanced → Proceed").
+
 ## Production
 
 ```bash

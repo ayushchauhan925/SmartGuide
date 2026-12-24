@@ -16,6 +16,9 @@ const MIME_MAP: Record<string, string> = {
   ".mp3": "audio/mpeg",
   ".wav": "audio/wav",
   ".ogg": "audio/ogg",
+  ".m4a": "audio/mp4",
+  ".aac": "audio/aac",
+  ".webm": "audio/webm",
 };
 
 /** Serves uploaded media. Supports Range requests so audio can seek. */

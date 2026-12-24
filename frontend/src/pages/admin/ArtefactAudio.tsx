@@ -5,12 +5,9 @@ import { Button } from "@/components/ui/Button";
 import { FileUpload } from "@/components/ui/FileUpload";
 import { ConfirmModal } from "@/components/ui/Modal";
 import { useToast } from "@/components/ui/Toast";
+import { AUDIO_ACCEPT as ACCEPT, AUDIO_HINT as HINT, measureDuration } from "@/lib/audio";
 
-interface AudioRecord {
-  audioUrl: string;
-  duration: number | null;
-  createdAt: string;
-}
+import type { AudioRecord } from "@/lib/audio";
 
 export default function AudioPage() {
   const { id } = useParams() as { id: string };
@@ -36,6 +33,8 @@ export default function AudioPage() {
     setUploading(true);
     const fd = new FormData();
     fd.append("audio", files[0]);
+    const duration = await measureDuration(files[0]);
+    if (duration) fd.append("duration", String(duration));
     try {
       const res = await fetch(`/api/v1/artefacts/${id}/audio`, { method: "POST", body: fd });
       if (res.ok) {
@@ -92,9 +91,9 @@ export default function AudioPage() {
             <div className="border-t border-gray-100 pt-4">
               <p className="text-xs text-gray-500 mb-3">Replace with a new file:</p>
               <FileUpload
-                accept="audio/mpeg,audio/mp3,audio/wav,audio/ogg"
+                accept={ACCEPT}
                 onFiles={handleUpload}
-                hint="MP3, WAV, OGG — up to 20MB"
+                hint={HINT}
                 disabled={uploading}
               />
               {uploading && <p className="text-sm text-indigo-600 mt-2 animate-pulse">Uploading…</p>}
@@ -104,10 +103,10 @@ export default function AudioPage() {
           <div className="rounded-xl bg-white border border-gray-100 shadow-sm p-6 space-y-4">
             <p className="text-sm text-gray-500">No audio guide uploaded yet.</p>
             <FileUpload
-              accept="audio/mpeg,audio/mp3,audio/wav,audio/ogg"
+              accept={ACCEPT}
               onFiles={handleUpload}
               label="Upload audio guide"
-              hint="MP3, WAV, OGG — up to 20MB"
+              hint={HINT}
               disabled={uploading}
             />
             {uploading && <p className="text-sm text-indigo-600 animate-pulse">Uploading…</p>}

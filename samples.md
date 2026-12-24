@@ -1,6 +1,6 @@
 # SmartGuide — Sample Artefacts
 
-Five ready-to-use sample artefacts for demos and testing. Each one comes with the text the app needs (title, description, category, location, details), a Hindi translation, alt text, and a prompt for generating its photo with an AI image tool (Midjourney, DALL·E, Stable Diffusion, Gemini, etc.).
+Seven ready-to-use sample artefacts for demos and testing. Each one comes with the text the app needs (title, description, category, location, details), a Hindi translation, alt text, and a prompt for generating its photo with an AI image tool (Midjourney, DALL·E, Stable Diffusion, Gemini, etc.). Samples 6 and 7 also come with a voiceover script and a ready-made MP3 voice guide.
 
 > These are **fictional sample records** written in the style of real museum labels. Dates, sizes and find-spots are illustrative.
 
@@ -11,6 +11,8 @@ Five ready-to-use sample artefacts for demos and testing. Each one comes with th
 | 3 | Egyptian Heart Scarab | Antiquities | Gallery 1 - Ancient Civilizations | c. 1300 BCE |
 | 4 | Portrait of a Florentine Merchant | Paintings | Gallery 2 - Renaissance | c. 1490 CE |
 | 5 | Marble Bust of a Roman Senator | Sculptures | Sculpture Hall | c. 50 BCE |
+| 6 | Jurassic Ammonite Fossil | Natural History | Gallery 3 - Natural History | c. 180 million years ago |
+| 7 | Palm-Leaf Manuscript of the Gita Govinda | Manuscripts | Reading Room - Rare Books | c. 1650 CE |
 
 ---
 
@@ -24,6 +26,8 @@ Five ready-to-use sample artefacts for demos and testing. Each one comes with th
 **Option B — by hand:** Admin → **Artefacts → New**, and copy the fields below.
 
 **Images:** generate each image with the prompt given, save it as JPG/PNG, and upload it on the artefact's **Media** page (it is converted to WebP automatically). Paste the alt text into the image's alt-text field.
+
+**Voice guides:** samples 6 and 7 have MP3 voiceovers in the project folder (`voiceover-6-ammonite.mp3`, `voiceover-7-gita-govinda.mp3`). Open the artefact in the admin and upload the file in its **Voice guide** card (or press the 🎤 button in the artefacts list).
 
 ---
 
@@ -219,6 +223,107 @@ Wealthy Roman families kept portraits of their ancestors in the entrance hall of
 
 ---
 
+## 6. Jurassic Ammonite Fossil
+
+| Field | Value |
+|---|---|
+| Title | Jurassic Ammonite Fossil |
+| Category | Natural History |
+| Location | Gallery 3 - Natural History |
+| Status | active |
+| Period | Early Jurassic, c. 180 million years ago |
+| Material | Fossilised shell replaced by calcite and pyrite, in limestone |
+| Dimensions | 34 × 29 × 9 cm |
+| Origin | Dorset coast, England |
+| Artist | Natural specimen (prepared by museum conservators) |
+| Discovered at | Cliff fall below Charmouth, 1974 |
+
+**Description**
+
+Long before the first dinosaurs grew large, the seas were full of ammonites — relatives of today's octopus and squid that lived inside coiled, chambered shells. This one swam in a warm, shallow sea that covered southern England about 180 million years ago.
+
+Look at the wavy lines running across the spiral. These are the walls between the shell's chambers. The animal lived only in the newest, outermost chamber; the older chambers were filled with gas and fluid, which it adjusted to rise and sink in the water, much like a submarine.
+
+When the ammonite died, its shell sank into the soft mud of the seabed. Over millions of years minerals slowly replaced the shell, and in places a golden mineral called pyrite — "fool's gold" — formed, giving the fossil its metallic sparkle. Ammonites evolved so quickly and spread so widely that geologists use them like clocks to date the rocks they are found in.
+
+**Hindi translation (hi)**
+
+- **Title:** जुरासिक अमोनाइट जीवाश्म
+- **Description:** अमोनाइट आज के ऑक्टोपस और स्क्विड के संबंधी थे, जो कुंडलित और कक्षों वाले खोल में रहते थे। यह अमोनाइट लगभग 18 करोड़ वर्ष पहले दक्षिणी इंग्लैंड को ढकने वाले गर्म, उथले समुद्र में तैरता था। खोल पर दिखने वाली लहरदार रेखाएँ कक्षों की दीवारें हैं; जीव केवल सबसे बाहरी कक्ष में रहता था और पुराने कक्षों में गैस भरकर पानी में ऊपर-नीचे होता था। लाखों वर्षों में खनिजों ने खोल की जगह ले ली, और कहीं-कहीं सुनहरा पाइराइट बन गया, जिससे जीवाश्म चमकता है।
+
+**Image alt text:** Large spiral ammonite fossil with ribbed coils and wavy golden chamber lines, set in grey limestone.
+
+**Image prompt**
+
+> Natural history museum photograph of a large Jurassic ammonite fossil, tightly coiled spiral shell with strong radial ribs, intricate wavy suture lines picked out in metallic golden pyrite, embedded in a slab of pale grey limestone, front-on view resting on a matte black display stand, soft overhead light with a low raking side light to bring out the ribs and fossil texture, fine sparkle on the pyrite, very sharp detail, 100mm macro lens, neutral colour grading, 1:1 square composition, photorealistic.
+
+*Negative prompt:* living snail, seashell on beach, text, watermark, hands, cartoon, oversaturated, blurry.
+
+**Voiceover script** (about 85 seconds — file: `voiceover-6-ammonite.mp3`)
+
+> Welcome to the Jurassic Ammonite. You are looking at a creature that swam in a warm, shallow sea about one hundred and eighty million years ago, when southern England lay underwater.
+>
+> Ammonites were relatives of today's octopus and squid. They lived inside coiled shells divided into chambers. Follow the wavy golden lines across the spiral. Each one marks a wall between two chambers. The animal lived only in the newest chamber, at the open end. The older chambers held gas and fluid, which it adjusted to rise and sink, just like a submarine.
+>
+> When this ammonite died, its shell settled into the soft mud of the seabed. Over millions of years, minerals slowly took the place of the shell. In places, a golden mineral called pyrite, often called fool's gold, formed inside it. That is what gives this fossil its metallic shine.
+>
+> Ammonites changed so quickly and lived in so many seas that geologists use them as clocks. Find a particular kind of ammonite, and you know the age of the rock around it.
+>
+> Before you move on, look closely at the very centre of the spiral. That tiny first coil was the shell of the ammonite when it had just hatched.
+
+---
+
+## 7. Palm-Leaf Manuscript of the Gita Govinda
+
+| Field | Value |
+|---|---|
+| Title | Palm-Leaf Manuscript of the Gita Govinda |
+| Category | Manuscripts |
+| Location | Reading Room - Rare Books |
+| Status | active |
+| Period | c. 1650 CE |
+| Material | Incised palm leaf, lampblack, wooden covers, cotton cord |
+| Dimensions | 4 × 38 cm per leaf, 62 leaves |
+| Origin | Odisha, Eastern India |
+| Artist | Unnamed scribe-artist of Puri |
+| Discovered at | Gift from a family library in Puri, 1958 |
+| Language | Sanskrit in Odia script |
+
+**Description**
+
+Before paper was common in eastern India, books were written on strips of dried palm leaf. This manuscript holds the *Gita Govinda*, a 12th-century Sanskrit poem by Jayadeva about the love of Krishna and Radha. The poem is still sung every day in the Jagannath Temple at Puri.
+
+The scribe did not use a pen. Each letter and picture was scratched into the leaf with a fine metal stylus, and then soot mixed with oil was rubbed over the surface. When the leaf was wiped clean, the black stayed in the grooves, making the lines visible. One slip of the stylus could not be erased, so the scribe had to work with complete confidence.
+
+The leaves are threaded on a cord through small holes and kept between two wooden covers. Several leaves carry tiny illustrations of Krishna playing the flute among the cowherd girls, drawn in the same incised technique as the text.
+
+**Hindi translation (hi)**
+
+- **Title:** गीत गोविंद की ताड़पत्र पांडुलिपि
+- **Description:** जब पूर्वी भारत में कागज़ आम नहीं था, तब पुस्तकें सूखे ताड़पत्रों पर लिखी जाती थीं। इस पांडुलिपि में जयदेव का बारहवीं शताब्दी का संस्कृत काव्य "गीत गोविंद" है, जो कृष्ण और राधा के प्रेम का वर्णन करता है और आज भी पुरी के जगन्नाथ मंदिर में प्रतिदिन गाया जाता है। लिपिकार ने कलम की जगह धातु की नुकीली लेखनी से अक्षर और चित्र पत्तों पर उकेरे, फिर उन पर तेल मिली कालिख रगड़ी, जिससे खाँचों में काला रंग भर गया। पत्ते एक डोरी में पिरोकर लकड़ी के दो आवरणों के बीच रखे जाते हैं।
+
+**Image alt text:** Stack of long, narrow palm-leaf pages with fine black Odia script and a small drawing of Krishna with a flute, tied with cord between wooden covers.
+
+**Image prompt**
+
+> Rare-books library photograph of a 17th-century Odishan palm-leaf manuscript, several long narrow honey-coloured palm leaves fanned out slightly, densely incised with fine black Odia script, one leaf showing a small incised line drawing of Krishna playing the flute among cowherd girls, leaves threaded on a faded cotton cord between two carved wooden covers, resting on dark green archival cloth, soft diffused window light from the side, visible leaf fibres and worn edges, shallow depth of field, 50mm lens, warm natural colours, 3:2 landscape composition, photorealistic.
+
+*Negative prompt:* paper book, printed text, English letters, watermark, hands, modern desk, cartoon, blurry.
+
+**Voiceover script** (about 75 seconds — file: `voiceover-7-gita-govinda.mp3`)
+
+> Welcome to the rare books reading room. In front of you is a palm-leaf manuscript of the Gita Govinda, made in Odisha around sixteen fifty.
+>
+> Before paper was common in eastern India, books were written on long strips of dried palm leaf. This one holds a Sanskrit poem written in the twelfth century by the poet Jayadeva. It tells of the love between Krishna and Radha, and it is still sung every day in the Jagannath Temple at Puri.
+>
+> Look closely at the letters. The scribe did not use ink and a pen. Every letter was scratched into the leaf with a fine metal stylus. Then soot mixed with oil was rubbed across the leaf and wiped away. The black stayed only in the scratches, and the writing appeared. A mistake could not be rubbed out, so the scribe had to work with a very steady hand.
+>
+> Now find the leaf with the small drawing. It shows Krishna playing his flute among the cowherd girls, drawn with the same stylus as the words.
+>
+> The leaves are threaded on a cord and kept between two wooden covers, which have protected this book for nearly four hundred years.
+
+---
+
 ## CSV for import
 
 Save this block as `samples.csv` and import it from **Admin → Artefacts → Import CSV**. Descriptions here are short versions; paste the full descriptions above if you want the longer text.
@@ -230,6 +335,8 @@ Harappan Seal with Unicorn Motif,"A tiny steatite seal carved with a one-horned 
 Egyptian Heart Scarab,"Placed over a mummy's heart, this green jasper scarab carries a Book of the Dead spell asking the heart not to testify against its owner when weighed against the feather of Ma'at.",Antiquities,Gallery 1 - Ancient Civilizations,active,"c. 1300 BCE, New Kingdom, 19th Dynasty",Green jasper with gold mount,6.8 × 4.9 × 2.6 cm,"Tomb in the Theban necropolis, 1912",Unknown Theban workshop,"Thebes, Egypt",Ancient Egyptian hieroglyphs
 Portrait of a Florentine Merchant,"A merchant in a crimson cloak turns three-quarters towards us, a Tuscan landscape behind him. The new, lifelike pose was one of the key ideas of Renaissance portraiture.",Paintings,Gallery 2 - Renaissance,active,"c. 1490 CE, Italian Renaissance",Tempera and oil on poplar panel,61 × 44 cm (panel),"Private collection, Siena; acquired 1964",Workshop of a Florentine master (attributed),"Florence, Italy",
 Marble Bust of a Roman Senator,"A deeply wrinkled senator carved in the veristic style, where signs of age signalled experience and years of service to the Roman state.",Sculptures,Sculpture Hall,active,"c. 50 BCE, Late Roman Republic",Carrara marble,64 × 38 × 27 cm,"Villa ruins near Tivoli, 1888",Unknown Roman sculptor,"Rome, Italy",
+Jurassic Ammonite Fossil,"A coiled relative of the octopus that swam in a warm Jurassic sea about 180 million years ago. Golden pyrite now traces the walls between the chambers it used to rise and sink.",Natural History,Gallery 3 - Natural History,active,"Early Jurassic, c. 180 million years ago","Fossilised shell replaced by calcite and pyrite, in limestone",34 × 29 × 9 cm,"Cliff fall below Charmouth, 1974",Natural specimen (prepared by museum conservators),"Dorset coast, England",
+Palm-Leaf Manuscript of the Gita Govinda,"Jayadeva's poem of Krishna and Radha, scratched letter by letter into palm leaves with a metal stylus and blackened with soot, then bound between wooden covers.",Manuscripts,Reading Room - Rare Books,active,c. 1650 CE,"Incised palm leaf, lampblack, wooden covers, cotton cord","4 × 38 cm per leaf, 62 leaves","Gift from a family library in Puri, 1958",Unnamed scribe-artist of Puri,"Odisha, Eastern India",Sanskrit in Odia script
 ```
 
 ## Suggested tour

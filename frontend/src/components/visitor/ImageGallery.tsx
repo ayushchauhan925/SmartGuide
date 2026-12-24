@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "@/components/ui/Img";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 
@@ -15,6 +15,23 @@ interface ImageGalleryProps {
 
 export function ImageGallery({ images, title }: ImageGalleryProps) {
   const [lightbox, setLightbox] = useState<number | null>(null);
+  const touchX = useRef<number | null>(null);
+
+  const step = (dir: 1 | -1) =>
+    setLightbox((l) => (l === null ? l : Math.min(images.length - 1, Math.max(0, l + dir))));
+
+  // Keyboard: arrows to move, Esc to close
+  useEffect(() => {
+    if (lightbox === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "ArrowRight") step(1);
+      else if (e.key === "ArrowLeft") step(-1);
+      else if (e.key === "Escape") setLightbox(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lightbox === null]);
 
   if (images.length === 0) return null;
 
@@ -51,6 +68,14 @@ export function ImageGallery({ images, title }: ImageGalleryProps) {
           className="fixed inset-0 z-50 flex items-center justify-center"
           style={{ background: "rgba(20,18,16,0.96)" }}
           onClick={() => setLightbox(null)}
+          // Swipe left/right on phones
+          onTouchStart={(e) => { touchX.current = e.touches[0].clientX; }}
+          onTouchEnd={(e) => {
+            if (touchX.current === null) return;
+            const dx = e.changedTouches[0].clientX - touchX.current;
+            touchX.current = null;
+            if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
+          }}
         >
           {/* Close */}
           <button
@@ -78,11 +103,11 @@ export function ImageGallery({ images, title }: ImageGalleryProps) {
               onClick={(e) => { e.stopPropagation(); setLightbox((l) => l! - 1); }}
               aria-label="Previous image"
               className="absolute left-3 top-1/2 -translate-y-1/2 flex items-center justify-center transition-colors"
-              style={{ color: "#57534E" }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = "#E7E5E0")}
-              onMouseLeave={(e) => (e.currentTarget.style.color = "#57534E")}
+              style={{ color: "#D6D3D1", background: "rgba(255,255,255,0.08)", borderRadius: 9999, width: 44, height: 44 }}
+              onMouseEnter={(e) => (e.currentTarget.style.color = "#FFFFFF")}
+              onMouseLeave={(e) => (e.currentTarget.style.color = "#D6D3D1")}
             >
-              <ChevronLeft className="h-8 w-8" />
+              <ChevronLeft className="h-6 w-6" />
             </button>
           )}
 
@@ -92,11 +117,11 @@ export function ImageGallery({ images, title }: ImageGalleryProps) {
               onClick={(e) => { e.stopPropagation(); setLightbox((l) => l! + 1); }}
               aria-label="Next image"
               className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center justify-center transition-colors"
-              style={{ color: "#57534E" }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = "#E7E5E0")}
-              onMouseLeave={(e) => (e.currentTarget.style.color = "#57534E")}
+              style={{ color: "#D6D3D1", background: "rgba(255,255,255,0.08)", borderRadius: 9999, width: 44, height: 44 }}
+              onMouseEnter={(e) => (e.currentTarget.style.color = "#FFFFFF")}
+              onMouseLeave={(e) => (e.currentTarget.style.color = "#D6D3D1")}
             >
-              <ChevronRight className="h-8 w-8" />
+              <ChevronRight className="h-6 w-6" />
             </button>
           )}
 
