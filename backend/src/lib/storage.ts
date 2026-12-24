@@ -13,7 +13,6 @@ export interface StorageProvider {
 }
 
 const UPLOAD_DIR = process.env.UPLOAD_DIR ?? "./uploads";
-const APP_URL = process.env.APP_URL ?? "http://localhost:3000";
 
 export class LocalStorageProvider implements StorageProvider {
   private baseDir: string;
@@ -46,15 +45,25 @@ export class LocalStorageProvider implements StorageProvider {
     }
   }
 
+  /**
+   * Site-relative on purpose: the page and the API share an origin, so the same
+   * stored URL works on localhost, over Wi-Fi from a phone, and in production.
+   */
   getUrl(storagePath: string): string {
-    return `${APP_URL}/api/v1/files/${storagePath}`;
+    return `/api/v1/files/${storagePath}`;
   }
 }
 
 export const storage = new LocalStorageProvider();
 
 const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"];
-const ALLOWED_AUDIO_TYPES = ["audio/mpeg", "audio/mp3", "audio/wav", "audio/ogg", "audio/x-wav"];
+const ALLOWED_AUDIO_TYPES = [
+  "audio/mpeg", "audio/mp3",
+  "audio/wav", "audio/x-wav", "audio/wave", "audio/vnd.wave",
+  "audio/ogg",
+  "audio/mp4", "audio/x-m4a", "audio/m4a", "audio/aac", // phone voice memos
+  "audio/webm",
+];
 const MAX_IMAGE_BYTES = (parseInt(process.env.MAX_IMAGE_SIZE_MB ?? "10") * 1024 * 1024);
 const MAX_AUDIO_BYTES = (parseInt(process.env.MAX_AUDIO_SIZE_MB ?? "20") * 1024 * 1024);
 
@@ -65,7 +74,7 @@ export function validateImageFile(mimeType: string, size: number): string | null
 }
 
 export function validateAudioFile(mimeType: string, size: number): string | null {
-  if (!ALLOWED_AUDIO_TYPES.includes(mimeType)) return "Invalid audio type. Allowed: MP3, WAV, OGG";
+  if (!ALLOWED_AUDIO_TYPES.includes(mimeType)) return "Invalid audio type. Allowed: MP3, M4A, WAV, OGG, AAC, WebM";
   if (size > MAX_AUDIO_BYTES) return `Audio too large. Max ${process.env.MAX_AUDIO_SIZE_MB ?? 20}MB`;
   return null;
 }

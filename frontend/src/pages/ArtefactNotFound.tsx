@@ -9,7 +9,7 @@ export default function ArtefactNotFound() {
       </span>
       <h1 className="sg-reveal mt-6 font-display text-4xl font-bold" style={{ ["--d" as string]: "80ms" }}>Artefact not found</h1>
       <p className="sg-reveal mt-3 max-w-xs text-sm leading-relaxed text-stone-400" style={{ ["--d" as string]: "140ms" }}>
-        This object doesn&apos;t exist or is no longer on display. Please check the QR code and try again.
+        This object isn&apos;t on display right now. It may not be published yet, or it may have been removed.
       </p>
       <Link to="/explore" className="sg-reveal sg-btn-gold mt-8" style={{ ["--d" as string]: "200ms" }}>
         Explore the collection

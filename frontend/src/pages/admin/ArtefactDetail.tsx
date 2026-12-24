@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
@@ -7,6 +7,7 @@ import { ConfirmModal } from "@/components/ui/Modal";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { useToast } from "@/components/ui/Toast";
 import { ArtefactCover } from "@/components/visitor/ArtefactCover";
+import { AudioGuideField } from "@/components/admin/AudioGuideField";
 import {
   ChevronLeft, Pencil, QrCode, Image as ImageIcon, Music,
   ExternalLink, Trash2, Package, Eye, EyeOff, Languages, History,
@@ -26,7 +27,7 @@ interface Artefact {
   videoUrl?: string | null;
   modelUrl?: string | null;
   images: Array<{ id: number; imageUrl: string; altText: string | null; displayOrder: number }>;
-  audio: { audioUrl: string; duration: number | null } | null;
+  audio: { audioUrl: string; duration: number | null; createdAt: string } | null;
   qrCode: { publicUrl: string; isActive: boolean } | null;
 }
 
@@ -39,12 +40,20 @@ export default function ArtefactDetailPage() {
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [toggling, setToggling] = useState(false);
+  const { hash } = useLocation();
 
   useEffect(() => {
     fetch(`/api/v1/artefacts/${id}`)
       .then((r) => r.json())
       .then((d) => { setArtefact(d.artefact); setLoading(false); });
   }, [id]);
+
+  // "Add voice" links from the list land on #voice; scroll there once the page has rendered.
+  useEffect(() => {
+    if (!loading && hash === "#voice") {
+      document.getElementById("voice")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, [loading, hash]);
 
   const handleDelete = async () => {
     setDeleting(true);
@@ -209,6 +218,24 @@ export default function ArtefactDetailPage() {
               </dl>
             </section>
 
+            {/* Voice guide */}
+            <section id="voice" className="rounded-2xl border border-stone-200/80 bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.04),0_8px_24px_-12px_rgba(28,25,23,0.08)]">
+              <div className="mb-1 flex items-center gap-2">
+                <Music className="h-4 w-4 text-gold-700" />
+                <h2 className="font-display text-xl font-bold text-stone-900">Voice guide</h2>
+              </div>
+              <p className="mb-4 text-sm text-stone-500">
+                {artefact.audio
+                  ? "Visitors can play this narration on the artefact page."
+                  : "Add a recorded narration that visitors can play on the artefact page."}
+              </p>
+              <AudioGuideField
+                artefactId={artefact.id}
+                audio={artefact.audio}
+                onChange={(audio) => setArtefact((a) => (a ? { ...a, audio } : a))}
+              />
+            </section>
+
             {/* Gallery */}
             {artefact.images.length > 1 && (
               <section className="rounded-2xl border border-stone-200/80 bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.04),0_8px_24px_-12px_rgba(28,25,23,0.08)]">
@@ -250,7 +277,7 @@ export default function ArtefactDetailPage() {
 
               <p className="mb-1 mt-5 px-2.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-stone-400">Content</p>
               <ActionRow href={`/admin/artefacts/${id}/media`} icon={ImageIcon} label="Media" hint={`${artefact.images.length} image${artefact.images.length === 1 ? "" : "s"}`} />
-              <ActionRow href={`/admin/artefacts/${id}/audio`} icon={Music} label="Audio guide" hint={artefact.audio ? "Recorded" : "Not recorded"} />
+              <ActionRow href={`/admin/artefacts/${id}/audio`} icon={Music} label="Voice guide" hint={artefact.audio ? "Added" : "Add voice"} />
               <ActionRow href={`/admin/artefacts/${id}/translations`} icon={Languages} label="Translations" hint="10 languages available" />
 
               <p className="mb-1 mt-4 px-2.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-stone-400">Publishing</p>

@@ -9,7 +9,7 @@ import { EmptyState } from "@/components/ui/EmptyState";
 import { TableSkeleton } from "@/components/ui/Skeleton";
 import { ArtefactCover } from "@/components/visitor/ArtefactCover";
 import { useToast } from "@/components/ui/Toast";
-import { Package, Plus, Search, Pencil, Trash2, Eye, ChevronDown, Copy, Download, Upload, QrCode } from "lucide-react";
+import { Package, Plus, Search, Pencil, Trash2, Eye, ChevronDown, Copy, Download, Upload, QrCode, Mic } from "lucide-react";
 
 interface Artefact {
   id: number;
@@ -18,6 +18,7 @@ interface Artefact {
   status: string;
   createdAt: string;
   category: { name: string } | null;
+  audio?: { id: number } | null;
   location: { name: string } | null;
   images: Array<{ imageUrl: string; altText: string | null }>;
 }
@@ -239,6 +240,9 @@ export default function ArtefactsPage() {
                   <Link to={`/admin/artefacts/${a.id}/edit`} className="flex-1 flex items-center justify-center gap-1.5 py-2.5 text-xs font-medium text-stone-500 hover:bg-stone-50 active:bg-stone-100 transition-colors">
                     <Pencil className="h-3.5 w-3.5" /> Edit
                   </Link>
+                  <Link to={`/admin/artefacts/${a.id}#voice`} className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 text-xs font-medium hover:bg-stone-50 active:bg-stone-100 transition-colors ${a.audio ? "text-gold-700" : "text-stone-500"}`}>
+                    <Mic className="h-3.5 w-3.5" /> {a.audio ? "Voice" : "Add voice"}
+                  </Link>
                   <button
                     onClick={() => setDeleteId(a.id)}
                     className="flex-1 flex items-center justify-center gap-1.5 py-2.5 text-xs font-medium text-red-400 hover:bg-red-50 active:bg-red-100 transition-colors"
@@ -318,6 +322,14 @@ export default function ArtefactsPage() {
                         <Link to={`/admin/artefacts/${a.id}/edit`}>
                           <button className="p-1.5 rounded-md text-stone-400 hover:bg-stone-100 hover:text-stone-700 transition-colors" title="Edit">
                             <Pencil className="h-3.5 w-3.5" />
+                          </button>
+                        </Link>
+                        <Link to={`/admin/artefacts/${a.id}#voice`}>
+                          <button
+                            className={`p-1.5 rounded-md transition-colors hover:bg-stone-100 ${a.audio ? "text-gold-700" : "text-stone-400 hover:text-stone-700"}`}
+                            title={a.audio ? "Voice guide added: manage" : "Add voice guide"}
+                          >
+                            <Mic className="h-3.5 w-3.5" />
                           </button>
                         </Link>
                         <button onClick={() => duplicate(a.id)} className="p-1.5 rounded-md text-stone-400 hover:bg-stone-100 hover:text-stone-700 transition-colors" title="Duplicate">

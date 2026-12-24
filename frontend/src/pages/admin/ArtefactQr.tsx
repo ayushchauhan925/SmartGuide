@@ -7,7 +7,9 @@ import { useToast } from "@/components/ui/Toast";
 interface QrData {
   qrCode: { publicUrl: string; isActive: boolean; qrImagePath: string | null } | null;
   uniquePublicId: string;
-  dataUrl?: string;
+  dataUrl?: string | null;
+  /** The stored link no longer matches the server's APP_URL (e.g. it still says localhost). */
+  outdated?: boolean;
 }
 
 export default function QrPage() {
@@ -19,6 +21,7 @@ export default function QrPage() {
   const [generating, setGenerating] = useState(false);
   const [qrDataUrl, setQrDataUrl] = useState<string | null>(null);
   const [artefactTitle, setArtefactTitle] = useState("");
+  const [artefactStatus, setArtefactStatus] = useState("");
 
   useEffect(() => {
     Promise.all([
@@ -28,7 +31,9 @@ export default function QrPage() {
       const qData = await qRes.json();
       const aData = await aRes.json();
       setData(qData);
+      setQrDataUrl(qData.dataUrl ?? null);
       setArtefactTitle(aData.artefact?.title ?? "");
+      setArtefactStatus(aData.artefact?.status ?? "");
       setLoading(false);
     });
   }, [id]);
@@ -39,7 +44,7 @@ export default function QrPage() {
       const res = await fetch(`/api/v1/artefacts/${id}/qr`, { method: "POST" });
       const result = await res.json();
       if (res.ok) {
-        setData({ qrCode: result.qrCode, uniquePublicId: data?.uniquePublicId ?? "" });
+        setData({ qrCode: result.qrCode, uniquePublicId: data?.uniquePublicId ?? "", outdated: false });
         setQrDataUrl(result.dataUrl);
         toast("QR code generated!");
       } else {
@@ -99,6 +104,20 @@ export default function QrPage() {
               <p className="text-sm font-medium text-gray-700 mb-1">Artefact</p>
               <p className="text-lg font-semibold text-gray-900">{artefactTitle}</p>
             </div>
+
+            {artefactStatus && artefactStatus !== "active" && (
+              <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+                This artefact is <strong>{artefactStatus}</strong>, so visitors who scan this code will see
+                &ldquo;Artefact not found&rdquo;. Set its status to <strong>active</strong> to publish it.
+              </div>
+            )}
+
+            {data?.outdated && (
+              <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+                This code points to an old address, so phones may not be able to open it.
+                Click <strong>Regenerate QR</strong> to update it to the current site address.
+              </div>
+            )}
 
             <div>
               <p className="text-sm font-medium text-gray-700 mb-1">Public URL</p>

@@ -15,6 +15,7 @@ interface QREntry {
   isActive: boolean;
   createdAt: string;
   artefact: { title: string; uniquePublicId: string; status: string } | null;
+  outdated?: boolean;
 }
 
 export default function QRCodesPage() {
@@ -22,13 +23,29 @@ export default function QRCodesPage() {
   const [qrs, setQrs] = useState<QREntry[]>([]);
   const [loading, setLoading] = useState(true);
   const [copied, setCopied] = useState<number | null>(null);
+  const [regenerating, setRegenerating] = useState(false);
 
-  useEffect(() => {
+  const load = () =>
     fetch("/api/v1/qr-codes")
       .then((r) => r.json())
       .then((d) => { setQrs(d.qrCodes ?? []); setLoading(false); })
       .catch(() => setLoading(false));
-  }, []);
+
+  useEffect(() => { load(); }, []);
+
+  const outdatedCount = qrs.filter((q) => q.outdated).length;
+
+  const regenerateOutdated = async () => {
+    setRegenerating(true);
+    try {
+      const res = await fetch("/api/v1/qr-codes/regenerate-outdated", { method: "POST" });
+      const data = await res.json();
+      if (res.ok) { toast(`Updated ${data.updated} QR ${data.updated === 1 ? "code" : "codes"}. Reprint any you had printed.`); await load(); }
+      else toast(data.error?.message ?? "Could not update QR codes", "error");
+    } finally {
+      setRegenerating(false);
+    }
+  };
 
   const copyUrl = async (id: number, url: string) => {
     try {
@@ -63,6 +80,16 @@ export default function QRCodesPage() {
             <Button variant="secondary">Print all QR codes</Button>
           </Link>
         </div>
+
+        {outdatedCount > 0 && (
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 px-5 py-4">
+            <p className="text-sm text-amber-800">
+              <strong>{outdatedCount} {outdatedCount === 1 ? "code points" : "codes point"} to an old address</strong>{" "}
+              (such as localhost or a previous Wi-Fi IP), so phones can&rsquo;t open {outdatedCount === 1 ? "it" : "them"}.
+            </p>
+            <Button onClick={regenerateOutdated} loading={regenerating}>Update all</Button>
+          </div>
+        )}
 
         {/* Info card */}
         <div className="rounded-xl border border-gold-200 bg-gold-50 px-5 py-4">

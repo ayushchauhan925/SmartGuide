@@ -66,6 +66,9 @@ export default function HomePage() {
               <Link to="/tours" className="sg-btn-ghost">
                 <Route className="h-4 w-4" /> Guided tours
               </Link>
+              <Link to="/scan" className="sg-btn-ghost">
+                <QrCode className="h-4 w-4" /> Scan QR
+              </Link>
             </div>
             <dl className="sg-reveal mt-14 grid max-w-md grid-cols-3 gap-6 border-t border-white/10 pt-6" style={{ ["--d" as string]: "320ms" }}>
               {[

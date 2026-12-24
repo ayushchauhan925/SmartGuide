@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { BookOpen, Compass, Heart, LogIn, Route } from "lucide-react";
+import { BookOpen, Compass, Heart, LogIn, Route, ScanLine } from "lucide-react";
 
 interface Props {
   /** "dark" floats over a dark hero; "light" sits on paper backgrounds */
@@ -30,6 +30,7 @@ export function Logo({ tone = "light" }: { tone?: "dark" | "light" }) {
 }
 
 const NAV = [
+  { href: "/scan", label: "Scan", icon: ScanLine },
   { href: "/explore", label: "Explore", icon: Compass },
   { href: "/tours", label: "Tours", icon: Route },
   { href: "/favorites", label: "Saved", icon: Heart },
